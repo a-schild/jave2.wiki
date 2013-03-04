@@ -1,0 +1,1 @@
+Welcome to the jave2 wiki!
