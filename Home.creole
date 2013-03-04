@@ -1,4 +1,4 @@
-#Welcome to the jave2 wiki!
+**Welcome to the jave2 wiki!**
 
 JAVE2 is a small java library which wraps the ffmpeg into java classes.
 
@@ -10,4 +10,5 @@ work with the new binaries.
 The original project page with source code can be found here:
 [[http://www.sauronsoftware.it/projects/jave/|http://www.sauronsoftware.it/projects/jave/]]
 
-[[Readme]]
+* [[Readme]]
+* [[Usage]]
