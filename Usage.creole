@@ -6,7 +6,7 @@
 4. Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
 
 # Example usage:
-
+{{{
 {        
     System.out.println("encode WEBM");
     File source = new File("test/videos/l4.mov");
@@ -28,3 +28,4 @@
     Encoder instance = new Encoder();
     instance.encode(source, target, attrs, null);
 }           
+}}}
