@@ -1,4 +1,4 @@
-Welcome to the jave2 wiki!
+#Welcome to the jave2 wiki!
 
 JAVE2 is a small java library which wraps the ffmpeg into java classes.
 
