@@ -25,7 +25,6 @@
     video.setBitRate(new Integer(250000));
     video.setFrameRate(new Integer(25));
     attrs.setFormat("webm");
-
     Encoder instance = new Encoder();
     instance.encode(source, target, attrs, null);
 }           
