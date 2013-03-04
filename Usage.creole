@@ -1,9 +1,9 @@
-# Usage
+**Usage**
 
-1. Download the current release from https://github.com/a-schild/jave2/tree/master/releases
-2. You need the jave-2.0.jar file which is your java interface to use
-3. In addition you need one of the native libraries, matching your platform. So for linux 64 bit you download also jave-2.0-linux64.jar. This file contents the binary executable for linux 64 bit
-4. Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
+#  Download the current release from https://github.com/a-schild/jave2/tree/master/releases
+#  You need the jave-2.0.jar file which is your java interface to use
+#  In addition you need one of the native libraries, matching your platform. So for linux 64 bit you download also jave-2.0-linux64.jar. This file contents the binary executable for linux 64 bit
+#  Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
 
 # Example usage:
 {{{
