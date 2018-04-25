@@ -30,4 +30,4 @@
 }           
 }}}
 
-See the examples page for more samples
+See the [[https://github.com/a-schild/jave2/wiki/Examples|examples]] page for more samples
