@@ -29,3 +29,5 @@
     instance.encode(source, target, attrs, null);
 }           
 }}}
+
+See the examples page for more samples
