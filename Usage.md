@@ -13,7 +13,7 @@ Include the following in your pom files.
 
 </dependency>`
 
-### For one platform only (**Linux 64Bit** in this case)
+### For one platform only (Linux 64Bit in this case)
 `<dependency>
 
     <groupId>ws.schild</groupId>
@@ -28,7 +28,7 @@ Include the following in your pom files.
 
     <groupId>ws.schild</groupId>
 
-    <artifactId>**jave-native-linux64**</artifactId>
+    <artifactId>jave-native-linux64</artifactId>
 
     <version>2.4.0</version>
 
