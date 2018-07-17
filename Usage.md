@@ -4,22 +4,35 @@ You can use maven dependencies to include the libraries in your projects.
 Include the following in your pom files.
 ### For all platforms
 `<dependency>
+
     <groupId>ws.schild</groupId>
+
     <artifactId>jave-all-deps</artifactId>
+
     <version>2.4.0</version>
+
 </dependency>`
 
-### For one platform only (Linux 64 in this case)
-`<dependency>`
-    `<groupId>ws.schild</groupId>`
-    `<artifactId>jave-core</artifactId>`
-    `<version>2.4.0</version>`
-`</dependency>`
-`<dependency>`
-    `<groupId>ws.schild</groupId>`
-    `<artifactId>jave-native-linux64</artifactId>`
-    `<version>2.4.0</version>`
-`</dependency>`
+### For one platform only (**Linux 64Bit** in this case)
+`<dependency>
+
+    <groupId>ws.schild</groupId>
+
+    <artifactId>jave-core</artifactId>
+
+    <version>2.4.0</version>
+
+</dependency>
+
+<dependency>
+
+    <groupId>ws.schild</groupId>
+
+    <artifactId>**jave-native-linux64**</artifactId>
+
+    <version>2.4.0</version>
+
+</dependency>
 
 ### All available platforms:
 * jave-native-linux32
