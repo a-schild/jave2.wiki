@@ -6,7 +6,7 @@
 * Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
 
 
-The most important JAVE class is {{{it.sauronsoftware.jave.Encoder}}}. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
+The most important JAVE class is {{{ws.schild.jave.Encoder}}}. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
 
     Encoder encoder = new Encoder();
 
@@ -23,18 +23,18 @@ The first parameter, source, represents the source file to decode.
 
 The second parameter, target, is the target file that will be created and encoded.
 
-The attributes parameter, whose type is `it.sauronsoftware.jave.EncodingAttributes`, is a data structure containing any information needed by the encoder.
+The attributes parameter, whose type is `ws.schild.jave.EncodingAttributes`, is a data structure containing any information needed by the encoder.
 
 Please note that a call to encode() is a blocking one: the method will return only once the transcoding operation has been completed (or failed). If you are interested in monitoring the transcoding operation take a look to the "Monitoring the transcoding operation" section.
 Encoding attributes
 
-To specify your preferences about the transcoding operation you have to supply an {{{it.sauronsoftware.jave.EncodingAttributes}}} instance to the encode() call. You can create your own EncodingAttributes instance, and you can populate it with the following methods:
+To specify your preferences about the transcoding operation you have to supply an {{{ws.schild.jave.EncodingAttributes}}} instance to the encode() call. You can create your own EncodingAttributes instance, and you can populate it with the following methods:
 
-    public void setAudioAttributes(it.sauronsoftware.jave.AudioAttributes audioAttributes)
+    public void setAudioAttributes(ws.schild.jave.AudioAttributes audioAttributes)
 
 It sets the audio encoding attributes. If never called on a new EncodingAttributes instance, or if the given parameter is null, no audio stream will be included in the encoded file. See also "Audio encoding attributes".
 
-    public void setVideoAttributes(it.sauronsoftware.jave.AudioAttributes videoAttributes)
+    public void setVideoAttributes(ws.schild.jave.AudioAttributes videoAttributes)
 
 It sets the video encoding attributes. If never called on a new EncodingAttributes instance, or if the given parameter is null, no video stream will be included in the encoded file. See also "Video encoding attributes".
 
@@ -52,7 +52,7 @@ It sets a duration for the transcoding operation. Only duration seconds of the s
 
 ## Audio encoding attributes
 
-Audio encoding attributes are represented by the instances of the `it.sauronsoftware.jave.AudioAttributes` class. The available methods on this kind of objects are:
+Audio encoding attributes are represented by the instances of the `ws.schild.jave.AudioAttributes` class. The available methods on this kind of objects are:
 
     public void setCodec(java.lang.String codec)
 
@@ -99,7 +99,7 @@ It sets the size and the proportion of the images in the video stream. If no val
 
 ## Monitoring the transcoding operation
 
-You can monitor a transcoding operation with a listener. JAVE defines the `it.sauronsoftware.jave.EncoderProgressListener` interface. This interface could be implemented by your application, and concrete EncoderProgressListener instances can be passed to the encoder. The encoder will call your listener methods every time a significant event occurs. To pass an EncoderProgressListener to the encoder you should use this definition of the encode() method:
+You can monitor a transcoding operation with a listener. JAVE defines the `ws.schild.jave.EncoderProgressListener` interface. This interface could be implemented by your application, and concrete EncoderProgressListener instances can be passed to the encoder. The encoder will call your listener methods every time a significant event occurs. To pass an EncoderProgressListener to the encoder you should use this definition of the encode() method:
 
     public void encode(java.io.File source,
                    java.io.File target,
@@ -111,7 +111,7 @@ You can monitor a transcoding operation with a listener. JAVE defines the `it.sa
 
 To implemen the EncoderProgressListener interface you have to define all of the following methods:
 
-    public void sourceInfo(it.sauronsoftware.jave.MultimediaInfo info)
+    public void sourceInfo(ws.schild.jave.MultimediaInfo info)
     
 The encoder calls this method after the source file has been analized. The info parameter is an instance of the `it.sauronsoftware.jave.MultimediaInfo` class and it represents informations about the source audio and video streams and their container.
 
@@ -131,11 +131,11 @@ Of course, a transcoding operation could fail. Then the encode() method will pro
     
 The transcoding operation has never started since the encoding attributes passed to the encoder has been recognized as invalid. Usualy this occurs when the EncodingAttributes instance given to the encoder asks the encoding of a container with no audio and no video streams (both AudioAttributes and VideoAttribues attributes are null or not set).
     
-    it.sauronsoftware.jave.InputFormatException
+    ws.schild.jave.InputFormatException
 
 The source file can't be decoded. It occurs when the source file container, the video stream format or the audio stream format are not supported by the decoder. You can check for supported containers and plugged decoders calling the encoder methods `getSupportedDecodingFormats()`, `getAudioDecoders()` and `getVideoDecoders()`.
 
-    it.sauronsoftware.jave.EncoderExpection
+    ws.schild.jave.EncoderExpection
 
 The operation has failed during the trancoding due to an internal error. You should check the exception message, and you can also use an EncoderProgressListener instance to check any message issued by the encoder.
 
@@ -143,11 +143,11 @@ The operation has failed during the trancoding due to an internal error. You sho
 
 You can get informations about an existing multimedia file before transcoding it, calling the encoder `getInfo()` method. The `getInfo()` method gives you informations about the container used by the file and about its wrapped audio and video streams:
 
-    public it.sauronsoftware.jave.MultimediaInfo getInfo(java.io.File source)
-                                             throws it.sauronsoftware.jave.InputFormatException,
-                                                    it.sauronsoftware.jave.EncoderException
+    public ws.schild.jave.MultimediaInfo getInfo(java.io.File source)
+                                             throws ws.schild.jave.InputFormatException,
+                                                    ws.schild.jave.EncoderException
 
-An `it.sauronsoftware.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `it.sauronsoftware.jave.AudioInfo` and `it.sauronsoftware.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
+An `it.sauronsoftware.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `ws.schild.jave.AudioInfo` and `ws.schild.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
 
 
 # Example usage:
