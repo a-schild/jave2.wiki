@@ -12,7 +12,7 @@ Many other formats, containers and operations are supported by JAVE2.
 
 ## Requirements
 
-JAVE2 requires a J2SE environment 1.4 or later and a Windows or Linux OS 
+JAVE2 requires a J2SE environment 1.4 or later and a Windows, Linux or OS-X OS 
 on a i386 / 32 bit or amd64 / 64 bit hardware architecture.
 JAVE2 can also be easily ported to other OS and hardware configurations, 
 see the JAVE2 manual for details.
