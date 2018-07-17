@@ -1,5 +1,34 @@
 # Usage
 
+You can use maven dependencies to include the libraries in your projects.
+Include the following in your pom files.
+### For all platforms
+`<dependency>`
+    `<groupId>ws.schild</groupId>`
+    `<artifactId>jave-all-deps</artifactId>`
+    `<version>2.4.0</version>`
+`</dependency>`
+
+### For one platform only (Linux 64 in this case)
+`<dependency>`
+    `<groupId>ws.schild</groupId>`
+    `<artifactId>jave-core</artifactId>`
+    `<version>2.4.0</version>`
+`</dependency>`
+`<dependency>`
+    `<groupId>ws.schild</groupId>`
+    `<artifactId>jave-native-linux64</artifactId>`
+    `<version>2.4.0</version>`
+`</dependency>`
+
+### All available platforms:
+* jave-native-linux32
+* jave-native-linux64
+* jave-native-osx64
+* jave-native-win32
+* jave-native-win64
+
+
 * Download the current release from https://github.com/a-schild/jave2/tree/master/releases
 * You need the jave-2.0.jar file which is your java interface to use
 * In addition you need one of the native libraries, matching your platform. So for linux 64 bit you download also jave-2.0-linux64.jar. This file contents the binary executable for linux 64 bit
