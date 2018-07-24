@@ -19,7 +19,7 @@
     attrs.setAudioAttributes(audio);
     attrs.setVideoAttributes(video);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
 
 ## Next lines extracts audio informations from an AVI and store them in a plain WAV file:
 
@@ -31,7 +31,7 @@
     attrs.setFormat("wav");
     attrs.setAudioAttributes(audio);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
 
 ## Next example takes an audio WAV file and generates a 128 kbit/s, stereo, 44100 Hz MP3 file:
 
@@ -46,7 +46,7 @@
     attrs.setFormat("mp3");
     attrs.setAudioAttributes(audio);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
 
 ## Next one decodes a generic AVI file and creates another one with the same video stream of the source and a re-encoded low quality MP3 audio stream:
 
@@ -64,7 +64,7 @@
     attrs.setAudioAttributes(audio);
     attrs.setVideoAttributes(video);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
 
 ## Next one generates an AVI with MPEG 4/DivX video and OGG Vorbis audio:
 
@@ -82,7 +82,7 @@
     attrs.setAudioAttributes(audio);
     attrs.setVideoAttributes(video);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
 
 ## A smartphone suitable video:
 
@@ -103,4 +103,4 @@
     attrs.setAudioAttributes(audio);
     attrs.setVideoAttributes(video);
     Encoder encoder = new Encoder();
-    encoder.encode(source, target, attrs);
+    encoder.encode(new MultimediaObject(source), target, attrs);
