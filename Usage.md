@@ -56,10 +56,10 @@ Once the instance has been created, you can start transcoding calling the encode
 
     public void encode(java.io.File source,
                    java.io.File target,
-                   it.sauronsoftware.jave.EncodingAttributes attributes)
+                   ws.schild.jave.EncodingAttributes attributes)
             throws java.lang.IllegalArgumentException,
-                   it.sauronsoftware.jave.InputFormatException,
-                   it.sauronsoftware.jave.EncoderException
+                   ws.schild.jave.InputFormatException,
+                   ws.schild.jave.EncoderException
 
 The first parameter, source, represents the source file to decode.
 
