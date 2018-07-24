@@ -118,7 +118,7 @@ This method can be called to alter the volume of the audio stream. A value of 25
 
 ## Video encoding attributes
 
-Video encoding attributes are represented by the instances of the it.sauronsoftware.jave.VideoAttributes class. The available methods on this kind of objects are:
+Video encoding attributes are represented by the instances of the ws.schild.jave.VideoAttributes class. The available methods on this kind of objects are:
 
     public void setCodec(java.lang.String codec)
 
@@ -135,9 +135,9 @@ It sets the bitrate value for the new re-encoded video stream. If no bitrate val
     public void setFrameRate(java.lang.Integer bitRate)
 
 It sets the frame rate value for the new re-encoded audio stream. If no bitrate frame-rate is set, a default one will be picked by the encoder. The value should be expressed in frames per second. In example if you want a 30 f/s frame-rate you should call setFrameRate(new Integer(30)).
-    public void setSize(it.sauronsoftware.jave.VideoSize size)
+    public void setSize(ws.schild.jave.VideoSize size)
 
-It sets the size and the proportion of the images in the video stream. If no value is set, the encoder will preserve the original size and proportion. Otherwise you can pass a it.sauronsoftware.java.VideoSize instance, with your preferred size. You can set the width and the height of the new encoded video, with pixel values, scaling the original one. In example if you want to scale the video to 512 px in width and 384px in height you should call setSize(new VideoSize(512, 384)).
+It sets the size and the proportion of the images in the video stream. If no value is set, the encoder will preserve the original size and proportion. Otherwise you can pass a `ws.schild.java.VideoSize` instance, with your preferred size. You can set the width and the height of the new encoded video, with pixel values, scaling the original one. In example if you want to scale the video to 512 px in width and 384px in height you should call `setSize(new VideoSize(512, 384))`.
 
 ## Monitoring the transcoding operation
 
@@ -145,17 +145,17 @@ You can monitor a transcoding operation with a listener. JAVE defines the `ws.sc
 
     public void encode(java.io.File source,
                    java.io.File target,
-                   it.sauronsoftware.jave.EncodingAttributes attributes,
-                   it.sauronsoftware.jave.EncoderProgressListener listener)
+                   ws.schild.jave.EncodingAttributes attributes,
+                   ws.schild.jave.EncoderProgressListener listener)
             throws java.lang.IllegalArgumentException,
-                   it.sauronsoftware.jave.InputFormatException,
-                   it.sauronsoftware.jave.EncoderException
+                   ws.schild.jave.InputFormatException,
+                   ws.schild.jave.EncoderException
 
 To implemen the EncoderProgressListener interface you have to define all of the following methods:
 
     public void sourceInfo(ws.schild.jave.MultimediaInfo info)
     
-The encoder calls this method after the source file has been analized. The info parameter is an instance of the `it.sauronsoftware.jave.MultimediaInfo` class and it represents informations about the source audio and video streams and their container.
+The encoder calls this method after the source file has been analized. The info parameter is an instance of the `ws.schild.jave.MultimediaInfo` class and it represents informations about the source audio and video streams and their container.
 
     public void progress(int permil)
 
@@ -189,7 +189,7 @@ You can get informations about an existing multimedia file before transcoding it
                                              throws ws.schild.jave.InputFormatException,
                                                     ws.schild.jave.EncoderException
 
-An `it.sauronsoftware.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `ws.schild.jave.AudioInfo` and `ws.schild.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
+An `ws.schild.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `ws.schild.jave.AudioInfo` and `ws.schild.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
 
 
 # Example usage:
