@@ -34,6 +34,27 @@ Include the following in your pom files.
 
 </dependency>
 
+# Example usage:
+    System.out.println("encode WEBM");
+    File source = new File("test/videos/l4.mov");
+    File target = new File("test/out/l4.faststart.webm");
+    AudioAttributes audio = new AudioAttributes();
+    VideoAttributes video = new VideoAttributes();
+    EncodingAttributes attrs = new EncodingAttributes();
+    attrs.setAudioAttributes(audio);
+    attrs.setVideoAttributes(video);
+    audio.setCodec("libvorbis");
+    audio.setBitRate(new Integer(64000));
+    audio.setSamplingRate(new Integer(44100));
+    audio.setChannels(new Integer(2));
+    audio.setBitRate(new Integer(192000));
+    video.setCodec("libvpx");
+    video.setBitRate(new Integer(250000));
+    video.setFrameRate(new Integer(25));
+    attrs.setFormat("webm");
+    Encoder instance = new Encoder();
+    instance.encode(new MultimediaObject(source), target, attrs, null);
+
 ### All available platforms:
 * jave-native-linux32
 * jave-native-linux64
@@ -48,13 +69,13 @@ Include the following in your pom files.
 * Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
 
 
-The most important JAVE class is {{{ws.schild.jave.Encoder}}}. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
+The most important JAVE class is `ws.schild.jave.Encoder`. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
 
     Encoder encoder = new Encoder();
 
 Once the instance has been created, you can start transcoding calling the encode() method:
 
-    public void encode(java.io.File source,
+    public void encode(ws.schild.MultimediaObject source,
                    java.io.File target,
                    ws.schild.jave.EncodingAttributes attributes)
             throws java.lang.IllegalArgumentException,
@@ -67,10 +88,10 @@ The second parameter, target, is the target file that will be created and encode
 
 The attributes parameter, whose type is `ws.schild.jave.EncodingAttributes`, is a data structure containing any information needed by the encoder.
 
-Please note that a call to encode() is a blocking one: the method will return only once the transcoding operation has been completed (or failed). If you are interested in monitoring the transcoding operation take a look to the "Monitoring the transcoding operation" section.
+Please note that a call to `encode()` is a blocking one: the method will return only once the transcoding operation has been completed (or failed). If you are interested in monitoring the transcoding operation take a look to the "Monitoring the transcoding operation" section.
 Encoding attributes
 
-To specify your preferences about the transcoding operation you have to supply an {{{ws.schild.jave.EncodingAttributes}}} instance to the encode() call. You can create your own EncodingAttributes instance, and you can populate it with the following methods:
+To specify your preferences about the transcoding operation you have to supply an `ws.schild.jave.EncodingAttributes` instance to the `encode()` call. You can create your own EncodingAttributes instance, and you can populate it with the following methods:
 
     public void setAudioAttributes(ws.schild.jave.AudioAttributes audioAttributes)
 
@@ -82,15 +103,15 @@ It sets the video encoding attributes. If never called on a new EncodingAttribut
 
     public void setFormat(java.lang.String format)
 
-It sets the format of the streams container that will be used for the new encoded file. The given parameter represents the format name. An encoding format name is valid and supported only if it appears in the list returned by the {{{getSupportedEncodingFormats()}}} method of the Encoder instance in use.
+It sets the format of the streams container that will be used for the new encoded file. The given parameter represents the format name. An encoding format name is valid and supported only if it appears in the list returned by the `getSupportedEncodingFormats()` method of the Encoder instance in use.
 
     public void setOffset(java.lang.Float offset)
 
-It sets an offset for the transcoding operation. The source file will be re-encoded starting at offset seconds since its beginning. In example if you'd like to cut the first five seconds of the source file, you should call setOffset(5) on the EncodingAttributes object passed to the encoder.
+It sets an offset for the transcoding operation. The source file will be re-encoded starting at offset seconds since its beginning. In example if you'd like to cut the first five seconds of the source file, you should call `setOffset(5)` on the EncodingAttributes object passed to the encoder.
 
     public void setDuration(java.lang.Float duration)
 
-It sets a duration for the transcoding operation. Only duration seconds of the source will be re-encoded in the target file. In example if you'd like to extract and transcode a portion of thirty seconds from the source, you should call setDuration(30) on the EncodingAttributes object passed to the encoder.
+It sets a duration for the transcoding operation. Only duration seconds of the source will be re-encoded in the target file. In example if you'd like to extract and transcode a portion of thirty seconds from the source, you should call `setDuration(30)` on the EncodingAttributes object passed to the encoder.
 
 ## Audio encoding attributes
 
@@ -118,11 +139,11 @@ This method can be called to alter the volume of the audio stream. A value of 25
 
 ## Video encoding attributes
 
-Video encoding attributes are represented by the instances of the ws.schild.jave.VideoAttributes class. The available methods on this kind of objects are:
+Video encoding attributes are represented by the instances of the `ws.schild.jave.VideoAttributes` class. The available methods on this kind of objects are:
 
     public void setCodec(java.lang.String codec)
 
-It sets the name of the codec that will be used for the transcoding of the video stream. You have to choose a value from the list returned by the getVideoEncoders() method of the current Encoder instance. Otherwise you can pass the VideoAttributes.DIRECT_STREAM_COPY special value, that requires the copy of the original video stream from the source file.
+It sets the name of the codec that will be used for the transcoding of the video stream. You have to choose a value from the list returned by the `getVideoEncoders()` method of the current Encoder instance. Otherwise you can pass the `VideoAttributes.DIRECT_STREAM_COPY` special value, that requires the copy of the original video stream from the source file.
 
     public void setTag(java.lang.String tag)
 
@@ -130,20 +151,20 @@ It sets the tag/fourcc value associated to the re-encoded video stream. If no va
 
     public void setBitRate(java.lang.Integer bitRate)
 
-It sets the bitrate value for the new re-encoded video stream. If no bitrate value is set, a default one will be picked by the encoder. The value should be expressed in bits per second. In example if you want a 360 kb/s bitrate you should call setBitRate(new Integer(360000)).
+It sets the bitrate value for the new re-encoded video stream. If no bitrate value is set, a default one will be picked by the encoder. The value should be expressed in bits per second. In example if you want a 360 kb/s bitrate you should call `setBitRate(new Integer(360000))`.
 
     public void setFrameRate(java.lang.Integer bitRate)
 
-It sets the frame rate value for the new re-encoded audio stream. If no bitrate frame-rate is set, a default one will be picked by the encoder. The value should be expressed in frames per second. In example if you want a 30 f/s frame-rate you should call setFrameRate(new Integer(30)).
+It sets the frame rate value for the new re-encoded audio stream. If no bitrate frame-rate is set, a default one will be picked by the encoder. The value should be expressed in frames per second. In example if you want a 30 f/s frame-rate you should call `setFrameRate(new Integer(30))`.
     public void setSize(ws.schild.jave.VideoSize size)
 
 It sets the size and the proportion of the images in the video stream. If no value is set, the encoder will preserve the original size and proportion. Otherwise you can pass a `ws.schild.java.VideoSize` instance, with your preferred size. You can set the width and the height of the new encoded video, with pixel values, scaling the original one. In example if you want to scale the video to 512 px in width and 384px in height you should call `setSize(new VideoSize(512, 384))`.
 
 ## Monitoring the transcoding operation
 
-You can monitor a transcoding operation with a listener. JAVE defines the `ws.schild.jave.EncoderProgressListener` interface. This interface could be implemented by your application, and concrete EncoderProgressListener instances can be passed to the encoder. The encoder will call your listener methods every time a significant event occurs. To pass an EncoderProgressListener to the encoder you should use this definition of the encode() method:
+You can monitor a transcoding operation with a listener. JAVE defines the `ws.schild.jave.EncoderProgressListener` interface. This interface could be implemented by your application, and concrete `EncoderProgressListener` instances can be passed to the encoder. The encoder will call your listener methods every time a significant event occurs. To pass an `EncoderProgressListener` to the encoder you should use this definition of the `encode()` method:
 
-    public void encode(java.io.File source,
+    public void encode(ws.schild.MultimediaObject source,
                    java.io.File target,
                    ws.schild.jave.EncodingAttributes attributes,
                    ws.schild.jave.EncoderProgressListener listener)
@@ -190,27 +211,5 @@ You can get informations about an existing multimedia file before transcoding it
                                                     ws.schild.jave.EncoderException
 
 An `ws.schild.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `ws.schild.jave.AudioInfo` and `ws.schild.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
-
-
-# Example usage:
-    System.out.println("encode WEBM");
-    File source = new File("test/videos/l4.mov");
-    File target = new File("test/out/l4.faststart.webm");
-    AudioAttributes audio = new AudioAttributes();
-    VideoAttributes video = new VideoAttributes();
-    EncodingAttributes attrs = new EncodingAttributes();
-    attrs.setAudioAttributes(audio);
-    attrs.setVideoAttributes(video);
-    audio.setCodec("libvorbis");
-    audio.setBitRate(new Integer(64000));
-    audio.setSamplingRate(new Integer(44100));
-    audio.setChannels(new Integer(2));
-    audio.setBitRate(new Integer(192000));
-    video.setCodec("libvpx");
-    video.setBitRate(new Integer(250000));
-    video.setFrameRate(new Integer(25));
-    attrs.setFormat("webm");
-    Encoder instance = new Encoder();
-    instance.encode(source, target, attrs, null);
 
 See the [[Examples]] page for more samples
