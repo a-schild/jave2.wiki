@@ -3,7 +3,9 @@
 You can use maven dependencies to include the libraries in your projects.
 Include the following in your pom files.
 ### For all platforms
-`<dependency>
+
+``` XML
+<dependency>
 
     <groupId>ws.schild</groupId>
 
@@ -11,10 +13,13 @@ Include the following in your pom files.
 
     <version>2.4.0</version>
 
-</dependency>`
+</dependency>
+
+```
 
 ### For one platform only (Linux 64Bit in this case)
-`<dependency>
+``` XML
+<dependency>
 
     <groupId>ws.schild</groupId>
 
@@ -34,7 +39,11 @@ Include the following in your pom files.
 
 </dependency>
 
+```
+
 # Example usage:
+
+``` JAVA
     System.out.println("encode WEBM");
     File source = new File("test/videos/l4.mov");
     File target = new File("test/out/l4.faststart.webm");
@@ -55,6 +64,8 @@ Include the following in your pom files.
     Encoder instance = new Encoder();
     instance.encode(new MultimediaObject(source), target, attrs, null);
 
+```
+
 ### All available platforms:
 * jave-native-linux32
 * jave-native-linux64
@@ -62,11 +73,10 @@ Include the following in your pom files.
 * jave-native-win32
 * jave-native-win64
 
-
-* Download the current release from https://github.com/a-schild/jave2/tree/master/releases
+* Download the current release from [here](https://github.com/a-schild/jave2/releases/latest) .
 * You need the jave-2.0.jar file which is your java interface to use
 * In addition you need one of the native libraries, matching your platform. So for linux 64 bit you download also jave-2.0-linux64.jar. This file contents the binary executable for linux 64 bit
-* Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc
+* Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc ///THIS IS NOT WORKING .... 404
 
 
 The most important JAVE class is `ws.schild.jave.Encoder`. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
