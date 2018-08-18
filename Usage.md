@@ -2,7 +2,7 @@
 
 You can use maven dependencies to include the libraries in your projects.
 Include the following in your pom files.
-### For all platforms
+### For all platforms [ Remember always to check the latest release [here](https://github.com/a-schild/jave2/releases/latest) ]
 
 ``` XML
 <dependency>
@@ -11,7 +11,7 @@ Include the following in your pom files.
 
     <artifactId>jave-all-deps</artifactId>
 
-    <version>2.4.0</version>
+    <version>2.4.2</version>
 
 </dependency>
 
@@ -25,7 +25,7 @@ Include the following in your pom files.
 
     <artifactId>jave-core</artifactId>
 
-    <version>2.4.0</version>
+    <version>2.4.2</version>
 
 </dependency>
 
@@ -35,7 +35,7 @@ Include the following in your pom files.
 
     <artifactId>jave-native-linux64</artifactId>
 
-    <version>2.4.0</version>
+    <version>2.4.2</version>
 
 </dependency>
 
