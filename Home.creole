@@ -10,6 +10,6 @@ work with the new binaries.
 The original project page with source code can be found here:
 [[http://www.sauronsoftware.it/projects/jave/|http://www.sauronsoftware.it/projects/jave/]]
 
-* [[Readme]]
+* [Readme](https://github.com/a-schild/jave2/blob/master/README.md)
 * [[Usage]]
 * [[Examples]]
