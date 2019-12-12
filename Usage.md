@@ -216,9 +216,8 @@ The operation has failed during the trancoding due to an internal error. You sho
 
 You can get informations about an existing multimedia file before transcoding it, calling the encoder `getInfo()` method. The `getInfo()` method gives you informations about the container used by the file and about its wrapped audio and video streams:
 
-    public ws.schild.jave.MultimediaInfo getInfo(java.io.File source)
-                                             throws ws.schild.jave.InputFormatException,
-                                                    ws.schild.jave.EncoderException
+    MultimediaObject mmObject= new MultimediaObject(myFile);
+    MultimediaInfo infos= mmObject.getInfo();
 
 or
 
