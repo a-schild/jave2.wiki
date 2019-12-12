@@ -220,6 +220,11 @@ You can get informations about an existing multimedia file before transcoding it
                                              throws ws.schild.jave.InputFormatException,
                                                     ws.schild.jave.EncoderException
 
+or
+
+    MultimediaObject mmObject= new MultimediaObject(myURL);
+    MultimediaInfo infos= mmObject.getInfo();
+
 An `ws.schild.jave.MultimediaInfo` object encapsulates information on the whole multimedia content and its streams, using instances of `ws.schild.jave.AudioInfo` and `ws.schild.jave.VideoInfo` to describe the wrapped audio and video. These objects are similar to the EncodingAttributes, AudioAttributes and VideoAttributes ones, but they works in a read-only mode. Check the JAVE API javadoc documentation, bundled with the JAVE distribution, to gain more details about them.
 
 See the [[Examples]] page for more samples
