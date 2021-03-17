@@ -76,7 +76,7 @@ Include the following in your pom files.
 * Download the current release from [here](https://github.com/a-schild/jave2/releases/latest) .
 * You need the jave-2.0.jar file which is your java interface to use
 * In addition you need one of the native libraries, matching your platform. So for linux 64 bit you download also jave-2.0-linux64.jar. This file contents the binary executable for linux 64 bit
-* Now you are ready to use it, you can find the javadoc here: https://github.com/a-schild/jave2/tree/master/releases/2.0/javadoc ///THIS IS NOT WORKING .... 404
+* Now you are ready to use it, you can find the javadoc here: https://javadoc.io/doc/ws.schild/jave-core/latest/index.html
 
 
 The most important JAVE class is `ws.schild.jave.Encoder`. Encoder objects expose many methods for multimedia transcoding. In order to use JAVE, you always have to create an Encoder istance:
