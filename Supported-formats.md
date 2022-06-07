@@ -179,7 +179,7 @@ smackaud	sol_dpcm	sonic	truespeech	tta
 vmdaudio	vorbis	wavpack	wmav1	wmav2
 ws_snd1	xan_dpcm	 	 	 
 
-##Audio encoders
+## Audio encoders
 ac3	adpcm_adx	adpcm_ima_wav	adpcm_ms	adpcm_swf
 adpcm_yamaha	flac	g726	libamr_nb	libamr_wb
 libfaac	libgsm	libgsm_ms	libmp3lame	libvorbis
@@ -189,7 +189,7 @@ pcm_s8	pcm_u16be	pcm_u16le	pcm_u24be	pcm_u24le
 pcm_u32be	pcm_u32le	pcm_u8	pcm_zork	roq_dpcm
 sonic	sonicls	vorbis	wmav1	wmav2
 
-##Video decoders
+## Video decoders
 4xm	8bps	VMware video	aasc	amv
 asv1	asv2	avs	bethsoftvid	bmp
 c93	camstudio	camtasia	cavs	cinepak
@@ -212,7 +212,7 @@ vp3	vp5	vp6	vp6a	vp6f
 vqavideo	wmv1	wmv2	wmv3	wnv1
 xan_wc3	xl	zlib	zmbv	 
 
-##Video encoders
+## Video encoders
 asv1	asv2	bmp	dnxhd	dvvideo
 ffv1	ffvhuff	flashsv	flv	gif
 h261	h263	h263p	huffyuv	jpegls
