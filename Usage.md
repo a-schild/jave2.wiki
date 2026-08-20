@@ -3,7 +3,7 @@
 ## Getting it
 
 Check [the latest release](https://github.com/a-schild/jave2/releases/latest) for the
-current version. The examples below use 4.0.0.
+current version. The examples below use 4.1.0.
 
 ### Every platform at once
 
@@ -14,7 +14,7 @@ the simplest choice and the largest download.
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-all-deps</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -27,12 +27,12 @@ and is what you want in a container image.
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-core</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-nativebin-linux64</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -60,7 +60,7 @@ A core and a native binary from different releases is the usual way this goes wr
         <dependency>
             <groupId>ws.schild</groupId>
             <artifactId>jave-bom</artifactId>
-            <version>4.0.0</version>
+            <version>4.1.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -81,6 +81,24 @@ A core and a native binary from different releases is the usual way this goes wr
 
 The javadoc is at
 [javadoc.io](https://javadoc.io/doc/ws.schild/jave-core/latest/index.html).
+
+### Coming from 4.0.0
+
+Two things in 4.1.0 change behaviour rather than only adding to it.
+
+**`Encoder.abortEncoding()` now actually stops the encoding.** It used to close the
+streams before killing the process, and closing a pipe does not wake a thread already
+blocked reading it, so the call waited for ffmpeg to finish of its own accord and then
+returned as though it had aborted. The same applied to the deadline in
+`MultimediaObject.getInfo(long)`. Both take effect immediately now. If you built waiting
+or timeout logic around the old behaviour, it is no longer needed.
+
+**`slf4j-api` moved from 1.7.36 to 2.0.18.** slf4j 2 finds its binding through the
+`ServiceLoader` rather than through `StaticLoggerBinder`, so if your project still uses a
+1.7 binding, `logback-classic` 1.2.x or `slf4j-simple` 1.7.x, and picks 2.0.18 up from
+here, you will see "No SLF4J providers were found" and lose your logging until the binding
+is moved to a 2.x one. Only the api is used, so pinning `slf4j-api` to 1.7.36 in your own
+build is also a valid answer.
 
 ## Encoding
 
