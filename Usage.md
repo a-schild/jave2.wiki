@@ -3,7 +3,7 @@
 ## Getting it
 
 Check [the latest release](https://github.com/a-schild/jave2/releases/latest) for the
-current version. The examples below use 4.1.0.
+current version. The examples below use 4.2.0.
 
 ### Every platform at once
 
@@ -14,7 +14,7 @@ the simplest choice and the largest download.
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-all-deps</artifactId>
-    <version>4.1.0</version>
+    <version>4.2.0</version>
 </dependency>
 ```
 
@@ -27,12 +27,12 @@ and is what you want in a container image.
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-core</artifactId>
-    <version>4.1.0</version>
+    <version>4.2.0</version>
 </dependency>
 <dependency>
     <groupId>ws.schild</groupId>
     <artifactId>jave-nativebin-linux64</artifactId>
-    <version>4.1.0</version>
+    <version>4.2.0</version>
 </dependency>
 ```
 
@@ -60,7 +60,7 @@ A core and a native binary from different releases is the usual way this goes wr
         <dependency>
             <groupId>ws.schild</groupId>
             <artifactId>jave-bom</artifactId>
-            <version>4.1.0</version>
+            <version>4.2.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
