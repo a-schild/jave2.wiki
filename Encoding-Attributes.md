@@ -22,6 +22,7 @@ chain.
 | `setLoop(boolean)` | Loop the **input**, ffmpeg's `-loop 1`. This is how a still image becomes a video of some length, paired with `setDuration` |
 | `setMapMetaData(boolean)` | Carry the source metadata across into the output |
 | `setSafe(Integer)` | The concat demuxer's `-safe`, for joining via a list file |
+| `setTwoPass(boolean)` | Encode twice, measuring the material before spending the bitrate. Needs `VideoAttributes.setBitRate`, see below |
 | `setFilterThreads(int)` | Threads for filtering |
 | `setDecodingThreads(int)` | Threads for decoding |
 | `setEncodingThreads(Integer)` | Threads for encoding |
@@ -35,6 +36,43 @@ attrs.setDecodingThreads(2);
 attrs.setEncodingThreads(2);
 attrs.setFilterThreads(2);
 ```
+
+### Two pass encoding
+
+With `setTwoPass(true)` ffmpeg is run twice over the same input. The first run encodes the
+video only to measure it, writing what it learns to a statistics file and throwing the
+pictures away. The second encodes for real and uses those measurements to decide where the
+bitrate is worth spending. On material that is not uniformly difficult, a quiet scene
+followed by a busy one, a fixed budget buys noticeably better quality that way. It costs
+roughly twice the time.
+
+``` JAVA
+VideoAttributes video = new VideoAttributes();
+video.setCodec("libx264");
+video.setBitRate(1200000);       // the budget the two passes exist to spend well
+
+EncodingAttributes attrs = new EncodingAttributes();
+attrs.setOutputFormat("mp4");
+attrs.setVideoAttributes(video);
+attrs.setAudioAttributes(audio);
+attrs.setTwoPass(true);
+```
+
+Two things follow from what it is for:
+
+* **A video bitrate is required.** Without one there is no budget to plan, and `validate()`
+  says so rather than running ffmpeg twice for nothing.
+* **It does not go with `setCrf`.** Constant rate factor asks for a quality and accepts
+  whatever bitrate that takes, so there is nothing to allocate and one pass already gives
+  the same answer. Use one or the other.
+
+The statistics file is written to the temporary directory under a name of the library's
+choosing and removed afterwards, so nothing is left beside your output.
+
+Two passes are reported to an `EncoderProgressListener` as one encoding: the progress runs
+from 0 to 1000 once across both, with each pass taking half the range, `sourceInfo` is
+called once at the start and `done()` once at the end. The halves are equal, which is a
+simplification, since measuring is usually quicker than encoding.
 
 ## AudioAttributes
 
