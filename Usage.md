@@ -100,6 +100,32 @@ here, you will see "No SLF4J providers were found" and lose your logging until t
 is moved to a 2.x one. Only the api is used, so pinning `slf4j-api` to 1.7.36 in your own
 build is also a valid answer.
 
+### GraalVM native image
+
+Works from 4.2.0 onwards with nothing to configure. The `jave-nativebin-*` packages carry
+the reachability metadata that registers the bundled ffmpeg, and native-image picks that up
+by itself.
+
+Before 4.2.0 the executable was silently dropped from the image, because native-image
+discards resources unless something registers them, and the first encoding failed with
+`Could not find ffmpeg platform executable in resources`. If you see that, the version is
+the thing to check first.
+
+Three things are worth knowing when building an image:
+
+* **Depend on one platform package, not `jave-all-deps`.** An image is built for a single
+  platform, so pulling in every binary embeds every binary, several hundred megabytes of
+  ffmpeg that the image can never use.
+* **The temporary directory has to be writable, and it has to allow execution.** The binary
+  is extracted at run time and then run, so a container with a read only `/tmp`, or one
+  mounted `noexec`, fails at the point of extraction or immediately after. That is equally
+  true on the jvm, but it catches people more often in a minimal native image container.
+* **A custom `ProcessLocator` sidesteps all of it.** If you point the encoder at an ffmpeg
+  you install into the image yourself, nothing is extracted and none of the above applies.
+
+This is checked in CI on every change that could affect it: a native image is built and
+run, and it extracts the binary, encodes a file and reads the result back.
+
 ## Encoding
 
 The class you will use most is `ws.schild.jave.Encoder`.
