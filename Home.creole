@@ -15,7 +15,7 @@ The original project page with source code can be found here:
 * [[Examples]] -- recipes for particular formats and conversions
 * [[Encoding-Attributes|Encoding Attributes]] -- every audio and video setting
 * [[Custom-ffmpeg-arguments|Custom ffmpeg arguments]] -- reaching options the typed API does not model
-* [[Supported-formats|Supported formats]] -- what the bundled ffmpeg reads and writes
-* [[Developers-guide-lines|Developers guide lines]] -- building and contributing
+* [[Supported-formats|Supported formats]] -- containers and codecs the bundled ffmpeg reads and writes
+* [[Developers-guide-lines|Developers guide lines]] -- building, testing, the binaries, releasing
 * [[Changelog|https://github.com/a-schild/jave2/blob/master/Changelog.md]]
 * [[Security policy|https://github.com/a-schild/jave2/blob/master/SECURITY.md]]
