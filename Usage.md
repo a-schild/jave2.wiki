@@ -148,9 +148,13 @@ new Encoder().encode(new MultimediaObject(source), target, attrs,
 
         @Override
         public void progress(int permil) {
-            // 0 to 1000. Only meaningful when the duration of the source is known,
-            // which it is not for some streams and for concatenations.
-            System.out.println(permil / 10.0 + "%");
+            // 0 to 1000, or PROGRESS_UNKNOWN when the source declares no duration
+            // and there is nothing to be a proportion of.
+            if (permil == EncoderProgressListener.PROGRESS_UNKNOWN) {
+                System.out.println("working");   // an indeterminate progress bar
+            } else {
+                System.out.println(permil / 10.0 + "%");
+            }
         }
 
         @Override
@@ -165,6 +169,17 @@ new Encoder().encode(new MultimediaObject(source), target, attrs,
         }
     });
 ```
+
+### When the progress is not a proportion
+
+A percentage needs a total, and some sources do not declare one: live streams, and webm
+files from browser recorders, which commonly carry no duration in the header. Several
+sources concatenated have no single duration either. In all those cases `progress()` is
+called with `EncoderProgressListener.PROGRESS_UNKNOWN`, which is `-1`.
+
+Before 4.1.0 those cases divided by the missing duration anyway and handed the listener a
+large negative number that looked like a permil, which is what made progress bars jump
+about on webm input (#269).
 
 ## When it fails
 
