@@ -11,5 +11,11 @@ The original project page with source code can be found here:
 [[http://www.sauronsoftware.it/projects/jave/|http://www.sauronsoftware.it/projects/jave/]]
 
 * [[Readme|https://github.com/a-schild/jave2/blob/master/README.md]]
-* [[Usage]]
-* [[Examples]]
+* [[Usage]] -- adding the library, encoding, progress, reading file information
+* [[Examples]] -- recipes for particular formats and conversions
+* [[Encoding-Attributes|Encoding Attributes]] -- every audio and video setting
+* [[Custom-ffmpeg-arguments|Custom ffmpeg arguments]] -- reaching options the typed API does not model
+* [[Supported-formats|Supported formats]] -- what the bundled ffmpeg reads and writes
+* [[Developers-guide-lines|Developers guide lines]] -- building and contributing
+* [[Changelog|https://github.com/a-schild/jave2/blob/master/Changelog.md]]
+* [[Security policy|https://github.com/a-schild/jave2/blob/master/SECURITY.md]]

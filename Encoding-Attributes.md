@@ -1,53 +1,84 @@
-## Audio encoding attributes
+# Encoding Attributes
 
-Audio encoding attributes are represented by the instances of the `ws.schild.jave.AudioAttributes` class. The available methods on this kind of objects are:
+Every encoding is described by one `EncodingAttributes`, which carries an
+`AudioAttributes` and a `VideoAttributes`. Anything left unset is left to ffmpeg, which
+generally means "keep what the source had" or "use the codec default", so you only need to
+set what you actually want to change.
 
-    public void setCodec(java.lang.String codec)
+All three classes are in `ws.schild.jave.encode`, and their setters return `this`, so they
+chain.
 
-It sets the name of the codec that will be used for the transcoding of the audio stream. You have to choose a value from the list returned by the `getAudioEncoders()` method of the current Encoder instance. Otherwise you can pass the `AudioAttributes.DIRECT_STREAM_COPY` special value, that requires the copy of the original audio stream from the source file.
+## EncodingAttributes
 
-    public void setBitRate(java.lang.Integer bitRate)
+| Method | What it does |
+| --- | --- |
+| `setOutputFormat(String)` | The container to write, `"mp4"`, `"webm"`, `"mp3"`. Must be one the ffmpeg in use can write, see `Encoder.getSupportedEncodingFormats()` |
+| `setInputFormat(String)` | Force how the source is read, for sources whose container cannot be guessed |
+| `setAudioAttributes(AudioAttributes)` | Audio settings. Leave unset and the result has no audio |
+| `setVideoAttributes(VideoAttributes)` | Video settings. Leave unset and the result has no video, **including album art**, which is carried as a video stream |
+| `setOffset(Float)` | Start this many seconds into the source |
+| `setDuration(Float)` | Encode only this many seconds |
+| `setStreamLoop(Integer)` | Repeat the input this many extra times, `-1` for endlessly |
+| `setLoop(boolean)` | Loop the **input**, ffmpeg's `-loop 1`. This is how a still image becomes a video of some length, paired with `setDuration` |
+| `setMapMetaData(boolean)` | Carry the source metadata across into the output |
+| `setSafe(Integer)` | The concat demuxer's `-safe`, for joining via a list file |
+| `setFilterThreads(int)` | Threads for filtering |
+| `setDecodingThreads(int)` | Threads for decoding |
+| `setEncodingThreads(Integer)` | Threads for encoding |
+| `setExtraContext(Map<String, String>)` | Values your own `EncodingArgument`s can read, see [Custom ffmpeg arguments](Custom-ffmpeg-arguments) |
 
-It sets the bitrate value for the new re-encoded audio stream. If no bitrate value is set, a default one will be picked by the encoder. The value should be expressed in bits per second. In example if you want a 128 kb/s bitrate you should call `setBitRate(new Integer(128000))`.
+Limiting the CPU an encoding may use is the thread trio:
 
-    public void setSamplingRate(java.lang.Integer bitRate)
+``` JAVA
+EncodingAttributes attrs = new EncodingAttributes();
+attrs.setDecodingThreads(2);
+attrs.setEncodingThreads(2);
+attrs.setFilterThreads(2);
+```
 
-It sets the sampling rate for the new re-encoded audio stream. If no sampling-rate value is set, a default one will be picked by the encoder. The value should be expressed in hertz. In example if you want a CD-like 44100 Hz sampling-rate, you should call `setSamplingRate(new Integer(44100))`.
+## AudioAttributes
 
-    public void setChannels(java.lang.Integer channels)
-    
-It sets the number of the audio channels that will be used in the re-encoded audio stream (1 = mono, 2 = stereo). If no channels value is set, a default one will be picked by the encoder.
+| Method | What it does |
+| --- | --- |
+| `setCodec(String)` | The encoder to use, from `Encoder.getAudioEncoders()`. `AudioAttributes.DIRECT_STREAM_COPY` (`"copy"`) takes the source stream unchanged, which is much faster and lossless, but only works when the target container accepts that codec |
+| `setBitRate(Integer)` | Bits per second, so 128 kb/s is `setBitRate(128000)` |
+| `setSamplingRate(Integer)` | Hertz, so CD rate is `setSamplingRate(44100)` |
+| `setChannels(Integer)` | `1` mono, `2` stereo |
+| `setVolume(Integer)` | `256` leaves the volume alone, below quietens, above amplifies |
+| `setQuality(Integer)` | Codec dependent variable bitrate quality, for encoders that take one |
 
-    public void setVolume(java.lang.Integer volume)
+> **Volume** used to be passed to ffmpeg as `-vol`, which ffmpeg removed. Since 4.0.0 the
+> library applies it as a volume filter instead, so the same `256` scale keeps working on
+> current binaries. It occupies the `-af` slot, so if you also want audio filters of your
+> own, put the volume into your own filter chain rather than setting both.
 
-This method can be called to alter the volume of the audio stream. A value of 256 means no volume change. So a value less than 256 is a volume decrease, while a value greater than 256 will increase the volume of the audio stream.
+## VideoAttributes
 
-## Video encoding attributes
+| Method | What it does |
+| --- | --- |
+| `setCodec(String)` | The encoder to use, from `Encoder.getVideoEncoders()`. `VideoAttributes.DIRECT_STREAM_COPY` (`"copy"`) takes the source stream unchanged |
+| `setBitRate(Integer)` | Bits per second, so 360 kb/s is `setBitRate(360000)` |
+| `setFrameRate(Integer)` | Frames per second |
+| `setSize(VideoSize)` | Output dimensions, `setSize(new VideoSize(512, 384))`. `ws.schild.jave.info.VideoSize` |
+| `setTag(String)` | The fourcc written into the container, `"DIVX"` and friends, which is how some players decide which decoder to run |
+| `setPixelFormat(String)` | `"yuv420p"` and the like. Worth setting for H.264 that must play on older devices |
+| `setCrf(Integer)` | Constant rate factor, `0` lossless to `51` worst, `23` is the usual x264 default. An alternative to a bitrate rather than an addition to one |
+| `setPreset(String)` | How hard the encoder works, `"ultrafast"` through `"placebo"`. Takes a **String**, so use `PresetEnum.MEDIUM.getPresetName()` if you want the enum |
+| `setTune(TuneEnum)` | `FILM`, `ANIMATION`, `GRAIN`, `STILLIMAGE`, `FASTDECODE`, `ZEROLATENCY`, `PSNR`, `SSIM` |
+| `setX264Profile(X264_PROFILE)` | `BASELINE`, `MAIN`, `HIGH`, `HIGH10`, `HIGH422`, `HIGH444` |
+| `setQuality(Integer)` | Codec dependent quality scale |
+| `setFaststart(boolean)` | Move the mp4 index to the front, so the file can start playing before it has fully downloaded |
+| `setVsync(VsyncMethod)` | `PASSTHROUGH`, `CFR`, `VFR`, `DROP`, `AUTO` |
+| `setComplexFiltergraph(FilterGraph)` | A whole filter graph, which is how several inputs are joined, see [Examples](Examples) |
+| `addFilter(VideoFilter)` | One filter onto the chain, scaling, cropping, text, subtitles |
 
-Video encoding attributes are represented by the instances of the `ws.schild.jave.VideoAttributes` class. The available methods on this kind of objects are:
+> **`setVsync`** is named after ffmpeg's old `-vsync`, which ffmpeg removed in favour of
+> `-fps_mode`. Since 4.0.0 the library asks the executable in front of it which spelling it
+> takes and sends that one, so this setter works on both old and new binaries and the name
+> is kept only for compatibility.
 
-    public void setCodec(java.lang.String codec)
+## Related
 
-It sets the name of the codec that will be used for the transcoding of the video stream. You have to choose a value from the list returned by the `getVideoEncoders()` method of the current Encoder instance. Otherwise you can pass the `VideoAttributes.DIRECT_STREAM_COPY` special value, that requires the copy of the original video stream from the source file.
-
-    public void setTag(java.lang.String tag)
-
-It sets the tag/fourcc value associated to the re-encoded video stream. If no value is set a default one will be picked by the encoder. The tag value is often used by multimedia players to choose which video decoder run on the stream. In example a MPEG 4 video stream with a "DIVX" tag value will be decoded with the default DivX decoder used by the player. And, by the way, this is exactly what a DivX is: a MPEG 4 video stream with an attached "DIVX" tag/fourcc value!
-
-    public void setBitRate(java.lang.Integer bitRate)
-
-It sets the bitrate value for the new re-encoded video stream. If no bitrate value is set, a default one will be picked by the encoder. The value should be expressed in bits per second. In example if you want a 360 kb/s bitrate you should call `setBitRate(new Integer(360000))`.
-
-    public void setFrameRate(java.lang.Integer bitRate)
-
-It sets the frame rate value for the new re-encoded audio stream. If no bitrate frame-rate is set, a default one will be picked by the encoder. The value should be expressed in frames per second. In example if you want a 30 f/s frame-rate you should call `setFrameRate(new Integer(30))`.
-    public void setSize(ws.schild.jave.VideoSize size)
-
-It sets the size and the proportion of the images in the video stream. If no value is set, the encoder will preserve the original size and proportion. Otherwise you can pass a `ws.schild.java.VideoSize` instance, with your preferred size. You can set the width and the height of the new encoded video, with pixel values, scaling the original one. In example if you want to scale the video to 512 px in width and 384px in height you should call `setSize(new VideoSize(512, 384))`.
-
-
-## To limit CPU usage to 1 or more threads (cores) use this:
-
-    EncodingAttributes attrs= new EncodingAttributes();
-    attrs.setDecodingThreads(2);
-    attrs.setEncodingThreads(2);
+* [Usage](Usage) -- putting these together into an encoding
+* [Examples](Examples) -- settings that suit particular formats
+* [Custom ffmpeg arguments](Custom-ffmpeg-arguments) -- when the option you want is not here
